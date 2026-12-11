@@ -499,6 +499,19 @@
     observer.observe(el.result);
   }
 
+  /* ---------- Coming soon: draw the roadmap when it scrolls into view ---------- */
+  const road = document.getElementById('road');
+  if (road && 'IntersectionObserver' in window) {
+    road.classList.add('will-animate');
+    const roadObserver = new IntersectionObserver((entries) => {
+      if (entries[0].isIntersecting) {
+        road.classList.add('is-visible');
+        roadObserver.disconnect();
+      }
+    }, { threshold: 0.3 });
+    roadObserver.observe(road);
+  }
+
   /* ---------- Start ---------- */
   readUrl();
   update();

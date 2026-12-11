@@ -522,6 +522,78 @@ var { font-style: italic; font-family: Georgia, "Times New Roman", serif; font-w
 .faq details[open] summary::after { content: "−"; }
 .faq details p { margin: 0 0 18px; padding-right: 28px; color: var(--muted); max-width: 62ch; }
 
+/* ---------- Coming soon roadmap ---------- */
+.roadmap { padding-top: 80px; }
+
+.road {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 28px;
+  margin: 34px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* The track: a dashed line that draws itself in when the section is reached. */
+.road::before {
+  content: "";
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  right: 0;
+  height: 3px;
+  background: repeating-linear-gradient(90deg, var(--brand) 0 10px, transparent 10px 18px);
+  opacity: 0.45;
+  transform-origin: left center;
+  transition: transform 1.1s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.stop { position: relative; padding-top: 40px; transition: opacity 0.5s ease, transform 0.5s ease; transition-delay: calc(var(--i) * 160ms + 350ms); }
+
+.stop-dot {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 23px;
+  height: 23px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 3px solid var(--brand);
+}
+.is-next .stop-dot {
+  background: var(--principal);
+  border-color: var(--principal);
+  animation: next-pulse 2.2s ease-out infinite;
+}
+
+@keyframes next-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(30, 138, 99, 0.45); }
+  70% { box-shadow: 0 0 0 14px rgba(30, 138, 99, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(30, 138, 99, 0); }
+}
+
+.stop-tag {
+  display: inline-block;
+  margin-bottom: 10px;
+  padding: 3px 11px;
+  border-radius: 999px;
+  background: #e3e9f2;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+.is-next .stop-tag { background: #dcf2e8; color: var(--principal); }
+
+.stop h3 { margin: 0 0 6px; font: 700 1.2rem/1.25 var(--font-display); }
+.stop p { margin: 0; color: var(--muted); font-size: 0.975rem; }
+
+/* Hidden state only when JavaScript can reveal it again. */
+.road.will-animate::before { transform: scaleX(0); }
+.road.will-animate .stop { opacity: 0; transform: translateY(18px); }
+.road.will-animate.is-visible::before { transform: scaleX(1); }
+.road.will-animate.is-visible .stop { opacity: 1; transform: none; }
+
 /* ---------- Footer ---------- */
 .site-footer {
   margin-top: 96px;
@@ -576,6 +648,22 @@ var { font-style: italic; font-family: Georgia, "Times New Roman", serif; font-w
   .result { position: static; }
   .learn-grid { grid-template-columns: minmax(0, 1fr); }
 
+  /* Roadmap turns vertical */
+  .road { grid-template-columns: minmax(0, 1fr); gap: 30px; }
+  .road::before {
+    top: 10px;
+    bottom: 10px;
+    left: 10px;
+    right: auto;
+    width: 3px;
+    height: auto;
+    background: repeating-linear-gradient(180deg, var(--brand) 0 10px, transparent 10px 18px);
+    transform-origin: center top;
+  }
+  .road.will-animate::before { transform: scaleY(0); }
+  .road.will-animate.is-visible::before { transform: scaleY(1); }
+  .stop { padding: 0 0 0 44px; }
+
   .mobile-bar {
     position: fixed;
     left: 12px;
@@ -620,6 +708,7 @@ var { font-style: italic; font-family: Georgia, "Times New Roman", serif; font-w
   .schedule-tools { justify-content: space-between; }
 
   .formula-eq { font-size: 1rem; }
+  .roadmap { padding-top: 60px; }
   .site-footer { margin-top: 72px; padding: 44px 0 28px; }
   .footer-top { grid-template-columns: minmax(0, 1fr); gap: 32px; padding-bottom: 32px; }
 }

@@ -142,7 +142,7 @@ emi-calculator/
 - Processing fees, GST on charges, insurance and prepayments are not included.
 - Results are estimates for planning. The lender's final EMI may differ slightly because of rounding.
 
-## Ideas for next steps
+## Coming soon
 
 - Prepayment planner: see how a one-off or yearly extra payment shortens the loan.
 - Affordability check: enter take-home pay to see if the EMI fits within about 40–50% of income.
