@@ -6,7 +6,7 @@
 
 A one-page EMI calculator built for first-time borrowers. Enter the loan amount, interest rate and tenure to see your monthly EMI, the total interest, and how each payment splits between the loan and interest.
 
-[**Live demo**](https://radaxsumit.github.io/emi-calculator/) &nbsp;|&nbsp; [How it works](#how-the-emi-is-calculated) &nbsp;|&nbsp; [Run it locally](#run-it-locally)
+[**Live demo**](https://emi-calculator-six-plum.vercel.app/) &nbsp;|&nbsp; [How it works](#how-the-emi-is-calculated) &nbsp;|&nbsp; [Run it locally](#run-it-locally)
 
 ![HTML](https://img.shields.io/badge/HTML-semantic-14213D?style=flat-square)
 ![CSS](https://img.shields.io/badge/CSS-responsive-2448A8?style=flat-square)
