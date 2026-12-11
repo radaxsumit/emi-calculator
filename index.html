@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EMI Calculator: know your monthly loan payment</title>
+  <meta name="description" content="Work out your monthly loan EMI from the loan amount, interest rate and tenure. See total interest, a principal vs interest split and a full repayment schedule.">
+  <meta name="theme-color" content="#14213D">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2314213D'/%3E%3Ctext x='32' y='46' font-size='40' font-family='Arial,sans-serif' font-weight='700' text-anchor='middle' fill='%235BD3A3'%3E%E2%82%B9%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#calculator">Skip to the calculator</a>
+
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="logo" href="#top" aria-label="EMI Calculator home">
+        <span class="logo-mark" aria-hidden="true">₹</span>
+        <span>EMI Calculator</span>
+      </a>
+      <nav class="header-nav" aria-label="Page sections">
+        <a href="#schedule">Repayment schedule</a>
+        <a href="#learn">How EMI works</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="intro wrap">
+      <div class="intro-text">
+        <h1>Know your monthly loan payment before you borrow.</h1>
+        <p>Enter how much you want to borrow, the interest rate, and how long you'll take to repay. Your EMI updates as you type or drag.</p>
+      </div>
+
+      <!-- A month-by-month calendar being paid off, with the two kinds of money:
+           green coins repay the loan, amber coins are interest. -->
+      <svg class="intro-art" viewBox="0 0 420 330" aria-hidden="true" focusable="false">
+        <circle cx="250" cy="165" r="150" fill="#E0E7F2"/>
+        <ellipse cx="210" cy="312" rx="175" ry="10" fill="#14213D" opacity="0.07"/>
+
+        <g class="calendar" transform="rotate(-4 275 135)">
+          <rect x="170" y="40" width="210" height="192" rx="18" fill="#FFFFFF" stroke="#D7DEEA" stroke-width="2"/>
+          <path d="M188 40h174a18 18 0 0 1 18 18v30H170V58a18 18 0 0 1 18-18z" fill="#14213D"/>
+          <rect x="190" y="57" width="64" height="9" rx="4.5" fill="#FFFFFF" opacity="0.55"/>
+          <rect x="190" y="71" width="38" height="7" rx="3.5" fill="#FFFFFF" opacity="0.3"/>
+          <text x="358" y="76" text-anchor="end" font-family="Figtree, sans-serif" font-weight="700" font-size="22" fill="#5BD3A3">₹</text>
+          <rect x="212" y="28" width="10" height="26" rx="5" fill="#2448A8"/>
+          <rect x="328" y="28" width="10" height="26" rx="5" fill="#2448A8"/>
+
+          <g class="paid">
+            <rect x="187" y="104" width="36" height="32" rx="7" fill="#E1F5EC"/>
+            <rect x="233" y="104" width="36" height="32" rx="7" fill="#E1F5EC"/>
+            <rect x="279" y="104" width="36" height="32" rx="7" fill="#E1F5EC"/>
+            <rect x="325" y="104" width="36" height="32" rx="7" fill="#E1F5EC"/>
+            <rect x="187" y="146" width="36" height="32" rx="7" fill="#E1F5EC"/>
+            <rect x="233" y="146" width="36" height="32" rx="7" fill="#E1F5EC"/>
+            <rect x="279" y="146" width="36" height="32" rx="7" fill="#E1F5EC"/>
+            <path d="M197 121l6 6 11-12M243 121l6 6 11-12M289 121l6 6 11-12M335 121l6 6 11-12M197 163l6 6 11-12M243 163l6 6 11-12M289 163l6 6 11-12"
+                  fill="none" stroke="#1E8A63" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+          <rect x="325" y="146" width="36" height="32" rx="7" fill="#F3F6FB" stroke="#2448A8" stroke-width="2" stroke-dasharray="4 4"/>
+          <rect x="187" y="188" width="36" height="32" rx="7" fill="#F3F6FB"/>
+          <rect x="233" y="188" width="36" height="32" rx="7" fill="#F3F6FB"/>
+          <rect x="279" y="188" width="36" height="32" rx="7" fill="#F3F6FB"/>
+          <rect x="325" y="188" width="36" height="32" rx="7" fill="#F3F6FB"/>
+        </g>
+
+        <g transform="rotate(-10 100 247)">
+          <rect x="30" y="212" width="140" height="70" rx="8" fill="#D6F2E6" stroke="#1E8A63" stroke-width="2"/>
+          <rect x="40" y="221" width="120" height="52" rx="5" fill="none" stroke="#1E8A63" stroke-width="1.5" opacity="0.45"/>
+          <circle cx="100" cy="247" r="15" fill="none" stroke="#1E8A63" stroke-width="2"/>
+        </g>
+
+        <!-- Interest: the shorter amber stack -->
+        <g class="coin" style="--i:0"><path d="M44 288v10a34 11 0 0 0 68 0v-10z" fill="#C98216"/><ellipse cx="78" cy="288" rx="34" ry="11" fill="#F5BE55"/></g>
+        <g class="coin" style="--i:1"><path d="M44 276v10a34 11 0 0 0 68 0v-10z" fill="#C98216"/><ellipse cx="78" cy="276" rx="34" ry="11" fill="#F5BE55"/></g>
+        <g class="coin" style="--i:2"><path d="M44 264v10a34 11 0 0 0 68 0v-10z" fill="#C98216"/><ellipse cx="78" cy="264" rx="34" ry="11" fill="#F5BE55"/>
+          <ellipse cx="78" cy="264" rx="23" ry="7" fill="none" stroke="#C98216" stroke-width="1.5"/></g>
+
+        <!-- Loan: the taller green stack -->
+        <g class="coin" style="--i:3"><path d="M116 290v10a34 11 0 0 0 68 0v-10z" fill="#1E8A63"/><ellipse cx="150" cy="290" rx="34" ry="11" fill="#5BD3A3"/></g>
+        <g class="coin" style="--i:4"><path d="M116 278v10a34 11 0 0 0 68 0v-10z" fill="#1E8A63"/><ellipse cx="150" cy="278" rx="34" ry="11" fill="#5BD3A3"/></g>
+        <g class="coin" style="--i:5"><path d="M116 266v10a34 11 0 0 0 68 0v-10z" fill="#1E8A63"/><ellipse cx="150" cy="266" rx="34" ry="11" fill="#5BD3A3"/></g>
+        <g class="coin" style="--i:6"><path d="M116 254v10a34 11 0 0 0 68 0v-10z" fill="#1E8A63"/><ellipse cx="150" cy="254" rx="34" ry="11" fill="#5BD3A3"/></g>
+        <g class="coin" style="--i:7"><path d="M116 242v10a34 11 0 0 0 68 0v-10z" fill="#1E8A63"/><ellipse cx="150" cy="242" rx="34" ry="11" fill="#5BD3A3"/></g>
+        <g class="coin" style="--i:8"><path d="M116 230v10a34 11 0 0 0 68 0v-10z" fill="#1E8A63"/><ellipse cx="150" cy="230" rx="34" ry="11" fill="#5BD3A3"/>
+          <ellipse cx="150" cy="230" rx="23" ry="7" fill="none" stroke="#1E8A63" stroke-width="1.5"/></g>
+      </svg>
+    </section>
+
+    <section class="calc wrap" id="calculator" aria-label="EMI calculator">
+      <form class="inputs" id="emi-form" novalidate>
+        <div class="presets">
+          <p class="presets-label" id="presets-label">Not sure where to start? Try a typical loan:</p>
+          <div class="chips" role="group" aria-labelledby="presets-label">
+            <button type="button" class="chip" aria-pressed="false" data-amount="3000000" data-rate="8.5" data-years="20">Home loan</button>
+            <button type="button" class="chip" aria-pressed="false" data-amount="800000" data-rate="9.5" data-years="5">Car loan</button>
+            <button type="button" class="chip" aria-pressed="false" data-amount="300000" data-rate="12" data-years="3">Personal loan</button>
+            <button type="button" class="chip" aria-pressed="false" data-amount="100000" data-rate="11" data-years="2">Two-wheeler</button>
+          </div>
+          <p class="presets-note">These use typical rates. Your lender's rate depends on your credit score and income.</p>
+        </div>
+
+        <!-- Loan amount -->
+        <div class="field" id="field-amount">
+          <div class="field-head">
+            <label for="amount">Loan amount</label>
+            <div class="input-box">
+              <span class="affix" aria-hidden="true">₹</span>
+              <input id="amount" name="amount" type="text" inputmode="numeric" autocomplete="off"
+                     aria-describedby="amount-help amount-error">
+            </div>
+          </div>
+          <p class="help" id="amount-help">The money you borrow from the bank. <span class="words" id="amount-words"></span></p>
+          <input type="range" id="amount-range" min="0" max="1000" step="1" aria-label="Loan amount" aria-describedby="amount-help">
+          <div class="range-ends" aria-hidden="true"><span>₹10 thousand</span><span>₹5 crore</span></div>
+          <p class="error" id="amount-error" hidden></p>
+        </div>
+
+        <!-- Interest rate -->
+        <div class="field" id="field-rate">
+          <div class="field-head">
+            <label for="rate">Interest rate</label>
+            <div class="input-box">
+              <input id="rate" name="rate" type="text" inputmode="decimal" autocomplete="off"
+                     aria-describedby="rate-help rate-error">
+              <span class="affix" aria-hidden="true">% a year</span>
+            </div>
+          </div>
+          <p class="help" id="rate-help">The yearly rate your lender quotes. It's charged monthly on what you still owe.</p>
+          <input type="range" id="rate-range" min="0" max="30" step="0.05" aria-label="Interest rate, percent a year" aria-describedby="rate-help">
+          <div class="range-ends" aria-hidden="true"><span>0%</span><span>30%</span></div>
+          <p class="error" id="rate-error" hidden></p>
+        </div>
+
+        <!-- Tenure -->
+        <div class="field" id="field-tenure">
+          <div class="field-head">
+            <div class="label-group">
+              <label for="tenure">Loan tenure</label>
+              <div class="segmented" role="group" aria-label="Tenure unit">
+                <button type="button" data-unit="years" aria-pressed="true">Years</button>
+                <button type="button" data-unit="months" aria-pressed="false">Months</button>
+              </div>
+            </div>
+            <div class="input-box">
+              <input id="tenure" name="tenure" type="text" inputmode="numeric" autocomplete="off"
+                     aria-describedby="tenure-help tenure-error">
+              <span class="affix" id="tenure-suffix" aria-hidden="true">years</span>
+            </div>
+          </div>
+          <p class="help" id="tenure-help">How long you'll take to repay. Longer means a smaller EMI but more interest overall.</p>
+          <input type="range" id="tenure-range" min="1" max="30" step="1" aria-label="Loan tenure" aria-describedby="tenure-help">
+          <div class="range-ends" aria-hidden="true"><span id="tenure-min">1 year</span><span id="tenure-max">30 years</span></div>
+          <p class="error" id="tenure-error" hidden></p>
+        </div>
+      </form>
+
+      <aside class="result" id="result" aria-labelledby="result-lead">
+        <p class="result-lead" id="result-lead">Your monthly EMI</p>
+        <p class="emi"><span id="emi-value">₹0</span><small> / month</small></p>
+        <p class="result-sentence" id="result-sentence"></p>
+
+        <dl class="totals">
+          <div>
+            <dt><span class="key key-p" aria-hidden="true"></span>Loan amount</dt>
+            <dd id="total-principal"></dd>
+          </div>
+          <div>
+            <dt><span class="key key-i" aria-hidden="true"></span>Total interest</dt>
+            <dd id="total-interest"></dd>
+          </div>
+          <div class="grand">
+            <dt>Total you'll repay</dt>
+            <dd id="total-payment"></dd>
+          </div>
+        </dl>
+
+        <figure class="split">
+          <div class="strip" id="strip" aria-hidden="true"></div>
+          <figcaption id="split-caption"></figcaption>
+        </figure>
+
+        <p class="tip" id="tip"></p>
+
+        <div class="actions">
+          <button type="button" class="btn-quiet" id="copy-link">Copy link to these numbers</button>
+          <button type="button" class="btn-quiet" id="reset">Start over</button>
+        </div>
+        <p class="action-status" id="action-status" role="status"></p>
+      </aside>
+
+      <p class="sr-only" id="live-summary" aria-live="polite"></p>
+    </section>
+
+    <section class="schedule wrap" id="schedule" aria-labelledby="schedule-title">
+      <div class="section-head">
+        <h2 id="schedule-title">How your loan gets paid off</h2>
+        <p>Your EMI stays the same, but what it pays for changes. Early on, most of it is interest. As you owe less, more of each payment goes towards the loan itself.</p>
+      </div>
+
+      <div class="schedule-bar">
+        <div class="segmented" role="group" aria-label="Schedule view">
+          <button type="button" data-view="yearly" aria-pressed="true">Year by year</button>
+          <button type="button" data-view="monthly" aria-pressed="false">Month by month</button>
+        </div>
+        <div class="schedule-tools">
+          <span class="legend"><span class="key key-p" aria-hidden="true"></span>Loan</span>
+          <span class="legend"><span class="key key-i" aria-hidden="true"></span>Interest</span>
+          <button type="button" class="btn-outline" id="download-csv">Download as CSV</button>
+        </div>
+      </div>
+
+      <div class="table-wrap" tabindex="0" aria-label="Repayment schedule table, scrollable">
+        <table>
+          <caption class="sr-only">Repayment schedule</caption>
+          <thead>
+            <tr>
+              <th scope="col" id="period-head">Year</th>
+              <th scope="col">Paid towards loan</th>
+              <th scope="col">Interest paid</th>
+              <th scope="col">Total paid</th>
+              <th scope="col">Still owed</th>
+              <th scope="col" class="bar-col">Loan vs interest</th>
+            </tr>
+          </thead>
+          <tbody id="schedule-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="learn wrap" id="learn" aria-labelledby="learn-title">
+      <div class="section-head">
+        <h2 id="learn-title">How the EMI is worked out</h2>
+        <p>Banks use one standard formula. Here it is with your numbers filled in.</p>
+      </div>
+
+      <div class="learn-grid">
+        <div class="formula">
+          <p class="formula-eq" aria-label="EMI equals P times r times (1 plus r) to the power n, divided by (1 plus r) to the power n minus 1">
+            EMI = <var>P</var> × <var>r</var> × (1 + <var>r</var>)<sup><var>n</var></sup> ÷ [(1 + <var>r</var>)<sup><var>n</var></sup> − 1]
+          </p>
+          <dl class="vars">
+            <div><dt><var>P</var></dt><dd>Loan amount: <strong id="f-p"></strong></dd></div>
+            <div><dt><var>r</var></dt><dd>Monthly interest rate (yearly rate ÷ 12 ÷ 100): <strong id="f-r"></strong></dd></div>
+            <div><dt><var>n</var></dt><dd>Number of monthly payments: <strong id="f-n"></strong></dd></div>
+          </dl>
+          <p class="formula-result">So your EMI = <strong id="f-emi"></strong></p>
+        </div>
+
+        <div class="faq">
+          <details>
+            <summary>What does EMI mean?</summary>
+            <p>EMI stands for Equated Monthly Instalment. It's the fixed amount you pay your lender every month. Each payment covers that month's interest and repays part of the loan, so after the last EMI you owe nothing.</p>
+          </details>
+          <details>
+            <summary>Why is so much of my early EMI interest?</summary>
+            <p>Interest is charged on the amount you still owe. At the start you owe the most, so interest takes a bigger share. Every month the balance falls, the interest gets smaller, and more of your EMI goes towards the loan.</p>
+          </details>
+          <details>
+            <summary>Should I pick a longer or shorter tenure?</summary>
+            <p>A longer tenure lowers your EMI but you pay more interest in total. A shorter tenure costs more each month but saves money overall. Many lenders prefer that all your EMIs together stay under about 40–50% of your monthly take-home pay.</p>
+          </details>
+          <details>
+            <summary>Will my bank's EMI match this exactly?</summary>
+            <p>It should be very close. This calculator uses the reducing-balance method that most banks use. Your actual cost can differ because of processing fees, insurance, GST on charges, or rounding. If a lender quotes a "flat rate", the real cost is higher than the number suggests, so ask for the reducing-balance rate.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Results are estimates for planning. Check the final EMI and charges with your lender before you sign.</p>
+    </div>
+  </footer>
+
+  <div class="mobile-bar" id="mobile-bar" aria-hidden="true">
+    <span>EMI <strong id="mobile-emi">₹0</strong> / month</span>
+    <a href="#result" tabindex="-1">See breakdown</a>
+  </div>
+
+  <script src="emi.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
