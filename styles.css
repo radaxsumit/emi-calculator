@@ -523,8 +523,47 @@ var { font-style: italic; font-family: Georgia, "Times New Roman", serif; font-w
 .faq details p { margin: 0 0 18px; padding-right: 28px; color: var(--muted); max-width: 62ch; }
 
 /* ---------- Footer ---------- */
-.site-footer { margin-top: 80px; padding: 28px 0 40px; border-top: 1px solid var(--line); }
-.site-footer p { margin: 0; color: var(--muted); font-size: 0.925rem; }
+.site-footer {
+  margin-top: 96px;
+  padding: 56px 0 30px;
+  background: var(--ink);
+  color: #c9d2e6;
+}
+.site-footer :focus-visible { outline-color: #fff; }
+
+.footer-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 40px;
+  padding-bottom: 40px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.footer-brand .logo { color: #fff; }
+.footer-brand .logo-mark { background: var(--principal-bright); color: var(--ink); }
+.footer-brand p { margin: 16px 0 0; max-width: 44ch; color: var(--on-ink-muted); }
+
+.footer-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.footer-heading { margin: 0 0 12px; color: #fff; font-weight: 600; }
+.footer-links ul { display: grid; gap: 9px; margin: 0; padding: 0; list-style: none; }
+.footer-links a { color: var(--on-ink-muted); text-decoration: none; }
+.footer-links a:hover { color: #fff; text-decoration: underline; text-underline-offset: 4px; }
+
+.footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 32px;
+  padding-top: 24px;
+  font-size: 0.925rem;
+}
+.disclaimer { margin: 0; max-width: 60ch; color: #8f9bb6; }
+
+.credit { display: inline-flex; align-items: center; gap: 10px; margin: 0; color: #c9d2e6; }
+.credit svg { flex: none; width: 34px; height: 24px; }
+.credit a { color: var(--principal-bright); font-weight: 600; text-decoration: none; }
+.credit a:hover { text-decoration: underline; text-underline-offset: 4px; }
 
 /* ---------- Mobile sticky EMI bar ---------- */
 .mobile-bar { display: none; }
@@ -581,7 +620,8 @@ var { font-style: italic; font-family: Georgia, "Times New Roman", serif; font-w
   .schedule-tools { justify-content: space-between; }
 
   .formula-eq { font-size: 1rem; }
-  .site-footer { padding-bottom: 96px; }
+  .site-footer { margin-top: 72px; padding: 44px 0 28px; }
+  .footer-top { grid-template-columns: minmax(0, 1fr); gap: 32px; padding-bottom: 32px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
